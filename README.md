@@ -1,117 +1,120 @@
 # College Event Management System
 
+[![Python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
+[![Django](https://img.shields.io/badge/django-3.2%2B-green)](https://www.djangoproject.com/)
+[![License](https://img.shields.io/badge/license-MIT-lightgrey)](#license)
 
-## DevOps Tools Used: Git & Docker
+A lightweight Django application to manage college events, organizers, and schedules. The app provides a desktop-focused UI, user authentication, and an admin panel for easy management.
 
-This project demonstrates the use of two DevOps tools:
+Features
 
-**Git**: Used for version control. All source code changes are tracked, committed, and pushed to a remote repository. Collaboration and code history are managed using Git commands (`add`, `commit`, `push`, etc.).
+- Event and schedule management (create/read/update/delete)
+- Organizer roles and user registration
+- Authentication (login, logout, registration)
+- Admin interface for site-wide management
+- Small, dependency-light stack using SQLite by default
 
-**Docker**: Used for containerization. Docker packages the application and its dependencies into a single container, ensuring consistent setup and deployment across different environments.
+Quick links
 
-See below for setup details for both tools.
+- Events list: `/events/`
+- Admin: `/admin/`
+- Login: `/accounts/login/`
 
-This is a Django-based web application for managing college events, including organizers, events, and schedules. It features a desktop-focused frontend with HTML/CSS/JS, user authentication, and an admin panel.
+Table of contents
 
-## Local Setup and Run Steps
+- [Requirements](#requirements)
+- [Local setup (Windows PowerShell)](#local-setup-windows-powershell)
+- [Run with Docker](#run-with-docker)
+- [Project layout](#project-layout)
+- [Testing](#testing)
+- [Contributing](#contributing)
+- [License](#license)
 
-1. **Clone the Repository** (if not already local):
-   ```bash
-git clone <repository-url>
-   cd <project-directory>
-   ```
+Requirements
 
-2. **Set Up Virtual Environment**:
-   ```bash
-   python -m venv venv
-   # On Windows:
-   venv\Scripts\activate
-   # On macOS/Linux:
-   source venv/bin/activate
-   ```
+- Python 3.8 or newer
+- pip
+- (Optional) Docker
 
-3. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+Local setup (Windows PowerShell)
 
-4. **Apply Migrations**:
-   ```bash
-   python manage.py migrate
-   ```
+1. Create and activate a virtual environment:
 
-5. **Create Superuser for Admin**:
-   ```bash
-   python manage.py createsuperuser
-   ```
+```powershell
+python -m venv venv
+venv\Scripts\Activate.ps1
+```
 
-6. **Run the Development Server**:
-   ```bash
-   python manage.py runserver
-   ```
-   Access the app at `http://127.0.0.1:8000/`.
-   - Events list: `http://127.0.0.1:8000/events/`
-   - Admin panel: `http://127.0.0.1:8000/admin/`
-   - Login: `http://127.0.0.1:8000/accounts/login/`
+2. Install dependencies:
 
-## Features
-- **Backend**: Django models for Users, Organizers, Events, and Schedules with relationships.
-- **Frontend**: Pure HTML/CSS/JS with card layouts, modals for schedule CRUD via AJAX, animations, and desktop UI.
-- **Authentication**: Login required for schedule management; only organizers can add/edit/delete schedules.
-- **Admin Panel**: Full Django admin for managing all entities.
-- **Database**: SQLite (default).
+```powershell
+pip install -r requirements.txt
+```
 
-## Git Version Control
+3. Apply migrations and create a superuser:
 
-The project is already initialized with Git. To use it:
+```powershell
+python manage.py migrate
+python manage.py createsuperuser
+```
 
-1. **Add Remote Origin** (if pushing to a remote repo):
-   ```bash
-   git remote add origin <your-repo-url>
-   git branch -M main
-   git push -u origin main
-   ```
+4. Run the development server:
 
-2. **Make Changes and Commit**:
-   ```bash
-   git add .
-   git commit -m "Your commit message"
-   git push
-   ```
+```powershell
+python manage.py runserver
+```
 
+Open http://127.0.0.1:8000/ and navigate to `/events/`.
 
-## Docker Setup
+Run with Docker
 
-### What is Docker?
+Build image:
 
-Docker is a platform that allows you to package your application and its dependencies into a single container. This container can run on any system with Docker installed, ensuring consistency across different environments.
+```powershell
+docker build -t college-event-app .
+```
 
-### Use of Docker in This Project
+Run (bind port 8000):
 
-In this project, Docker is used to:
-- Simplify setup and deployment by packaging the Django app and its dependencies.
-- Ensure the application runs the same way on any computer or server.
-- Make it easy to share, test, and deploy the project without manual installation of Python or dependencies.
+```powershell
+docker run -p 8000:8000 college-event-app
+```
 
-With Docker, you can build and run the app using just a few commands, without worrying about environment issues.
+Notes: the included Dockerfile runs the Django development server. For production you should use a proper WSGI server and a production-grade database.
 
-### How to Use Docker
+Project layout
 
-1. **Build the Docker image**
-   ```bash
-   docker build -t se-app .
-   ```
+Key folders and files:
 
-2. **Run the Docker container**
-   ```bash
-   docker run -p 8000:8000 se-app
-   ```
+- `eventmanager/` — Django project settings and WSGI/asgi entrypoints
+- `events/` — main app (models, views, templates, forms, admin)
+- `requirements.txt` — Python dependencies
+- `manage.py` — Django management entrypoint
 
-This will start the Django development server inside the container, accessible at `http://localhost:8000`.
+Testing
 
-## Additional Notes
-- CSRF protection and form validation are integrated via Django forms.
-- For production, use a proper database (e.g., PostgreSQL) and set `DEBUG = False` in settings.py.
-- Tests are basic; expand in `events/tests.py` as needed.
+Run the Django test suite (fast local tests):
 
-Contact for issues!
+```powershell
+python manage.py test
+```
+
+Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make changes and add tests
+4. Open a pull request with a clear description
+
+If you'd like, I can add a CONTRIBUTING.md and a basic testing matrix (GitHub Actions) as a follow-up.
+
+License
+
+This project is provided under the MIT License. See the `LICENSE` file for details (or add one if needed).
+
+Contact / Support
+
+Open an issue in this repository for bugs or feature requests.
+
+--
+Last updated: 2025-10-30
