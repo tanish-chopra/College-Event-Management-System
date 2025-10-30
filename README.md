@@ -99,22 +99,3 @@ Run the Django test suite (fast local tests):
 python manage.py test
 ```
 
-Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make changes and add tests
-4. Open a pull request with a clear description
-
-If you'd like, I can add a CONTRIBUTING.md and a basic testing matrix (GitHub Actions) as a follow-up.
-
-License
-
-This project is provided under the MIT License. See the `LICENSE` file for details (or add one if needed).
-
-Contact / Support
-
-Open an issue in this repository for bugs or feature requests.
-
---
-Last updated: 2025-10-30
